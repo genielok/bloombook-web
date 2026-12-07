@@ -1,5 +1,46 @@
 # Bloombook — Salon & Spa Booking Platform (Frontend)
 
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
+
+### [▶ Live demo](https://temporary-agile-sulfur-diyqapj.vercel.app) · [Backend API repo](https://github.com/genielok/bloombook-backend)
+
+| Try it as | How |
+| --- | --- |
+| **Customer** | Open the live demo, browse studios and book an appointment — no account needed (guest booking) |
+| **Studio owner** | Open the [admin login](https://temporary-agile-sulfur-diyqapj.vercel.app/admin/login) and sign in with `demo.admin@bloombook.app` / `BloomBookDemo2026!` |
+
+> The demo account is read-only for uploads and profile changes. The backend runs
+> on a free tier and sleeps when idle, so the very first load may take ~30–50 s.
+
+<p align="center">
+  <img src="docs/booking-flow.gif" alt="Guest booking flow: explore studios, pick a service, choose a time slot and confirm" width="860">
+</p>
+
+| Discover studios | Real-time availability |
+| --- | --- |
+| ![Explore page](docs/explore.png) | ![Date and time selection](docs/booking.png) |
+
+| Studio dashboard | Weekly calendar |
+| --- | --- |
+| ![Admin dashboard](docs/admin-dashboard.png) | ![Admin calendar](docs/admin-calendar.png) |
+
+<details>
+<summary>More: bookings management</summary>
+
+![Admin bookings list](docs/admin-bookings.png)
+</details>
+
+## Highlights
+
+- **Two products in one codebase** — a customer booking app and a studio admin dashboard, with separate auth realms
+- **Real availability engine** — 7-day slot grid computed server-side from opening hours, service duration, studio capacity and existing bookings
+- **Production setup** — deployed on Vercel; `/api/*` is proxied to the FastAPI backend on Render so auth cookies stay first-party
+- **Public demo mode** — a protected demo tenant recruiters can explore safely
+
 Bloombook is a booking SaaS for beauty and wellness businesses — hair salons, nail studios, spas, barbershops, and massage studios. It gives customers a way to discover local studios and book appointments online, and gives studio owners an admin dashboard to manage bookings, staff, services, and business settings.
 
 This repository is the **frontend**, built with Next.js. It talks to a separate backend API over REST (configured via `NEXT_PUBLIC_API_URL`); this repo does not own the database.
@@ -58,7 +99,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Requires a running backend API reachable at `NEXT_PUBLIC_API_URL` (set in `.env`).
+Open [http://localhost:3000](http://localhost:3000). Requires a running backend API reachable at `NEXT_PUBLIC_API_URL` (set in `.env`, e.g. `http://localhost:8000`) — see the [backend README](https://github.com/genielok/bloombook-backend#running-locally) to start it with sample data.
+
+In production, set `BACKEND_URL` instead: `next.config.ts` rewrites `/api/*` to the backend, so the browser only talks to the Vercel origin.
 
 Other scripts:
 
