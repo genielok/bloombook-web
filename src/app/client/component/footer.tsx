@@ -1,10 +1,30 @@
+import Link from "next/link";
 import React from "react";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Find a studio", href: "/client/explore" },
+      { label: "Studio dashboard", href: "/admin/login" },
+    ],
+  },
+  {
+    title: "Source code",
+    links: [
+      { label: "Frontend (Next.js)", href: "https://github.com/genielok/bloombook-web" },
+      { label: "Backend API (FastAPI)", href: "https://github.com/genielok/bloombook-backend" },
+    ],
+  },
+];
 
 export const FooterComponent = () => {
   return (
     <footer className="border-t border-bloom-border bg-bloom-soft">
       <div className="bloom-container pb-10 pt-14">
-        <div className="grid gap-10 border-b border-bloom-border pb-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 border-b border-bloom-border pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="m-0 font-display text-[24px]">
               Bloombook <span className="text-bloom-accent">❋</span>
@@ -14,50 +34,37 @@ export const FooterComponent = () => {
               Europe.
             </p>
           </div>
-          <div>
-            <p className="m-0 mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-bloom-accent-dark">
-              Product
-            </p>
-            <div className="flex flex-col gap-[11px] text-[14px] text-bloom-muted">
-              <span>Features</span>
-              <span>Pricing</span>
-              <span>Booking page</span>
-              <span>Dashboard</span>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <p className="m-0 mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-bloom-accent-dark">
+                {column.title}
+              </p>
+              <div className="flex flex-col gap-[11px] text-[14px] text-bloom-muted">
+                {column.links.map((link) =>
+                  link.href.startsWith("http") ? (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-bloom-text"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ) : (
+                    <Link key={link.label} href={link.href} className="hover:text-bloom-text">
+                      {link.label}
+                    </Link>
+                  ),
+                )}
+              </div>
             </div>
-          </div>
-          <div>
-            <p className="m-0 mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-bloom-accent-dark">
-              Company
-            </p>
-            <div className="flex flex-col gap-[11px] text-[14px] text-bloom-muted">
-              <span>About</span>
-              <span>Blog</span>
-              <span>Careers</span>
-              <span>Contact</span>
-            </div>
-          </div>
-          <div>
-            <p className="m-0 mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-bloom-accent-dark">
-              Legal
-            </p>
-            <div className="flex flex-col gap-[11px] text-[14px] text-bloom-muted">
-              <span>Privacy</span>
-              <span>Terms</span>
-              <span>Imprint</span>
-              <span>GDPR</span>
-            </div>
-          </div>
+          ))}
         </div>
-        <div className="flex items-center justify-between pt-6">
+        <div className="pt-6">
           <span className="text-[13px] text-bloom-subtle">
-            © 2026 Bloombook. Made in Europe.
+            © 2026 Bloombook · A portfolio project with sample data.
           </span>
-          <div className="flex items-center rounded-pill border border-bloom-border p-[3px] text-xs font-semibold">
-            <span className="rounded-pill bg-bloom-text px-[11px] py-[5px] text-bloom-bg">
-              EN
-            </span>
-            <span className="px-[11px] py-[5px] text-bloom-subtle">DE</span>
-          </div>
         </div>
       </div>
     </footer>

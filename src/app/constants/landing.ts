@@ -1,74 +1,73 @@
+export const DEMO_ADMIN_EMAIL = "demo.admin@bloombook.app";
+export const DEMO_ADMIN_PASSWORD = "BloomBookDemo2026!";
+
+export const categories = ["Hair", "Nails", "Massage", "Spa", "Barber", "Makeup"];
+
 export const features = [
   {
-    title: "Online booking",
+    title: "Real-time availability",
     description:
-      "A branded page where clients pick a service, a time, and a technician — 24/7, no phone tag, no double bookings.",
+      "Clients see a 7-day slot grid built from your opening hours, service durations, studio capacity and existing bookings — so double bookings can't happen.",
   },
   {
-    title: "Calendar management",
+    title: "Calendar & bookings",
     description:
-      "See your week at a glance. Drag, confirm, or reschedule appointments across all of your staff from one view.",
+      "A weekly calendar and a searchable bookings list. Filter by staff or status, assign team members, reschedule and add internal notes.",
   },
   {
-    title: "Client reminders",
+    title: "Dashboard & revenue",
     description:
-      "Automatic confirmations and gentle reminders cut no-shows — so the chairs stay full and clients stay happy.",
+      "Today's schedule, upcoming and completed bookings, and a rolling 7-day revenue chart — the numbers that matter, at a glance.",
   },
+];
+
+export const extraFeatures = [
+  "Guest booking — no account needed",
+  "Booking reference & self-service reschedule",
+  "Email confirmations",
+  "Service catalog with on/off switch",
+  "Staff management with history kept",
+  "Weekly opening hours & capacity",
 ];
 
 export const steps = [
   {
     number: "1",
-    title: "Sign up",
-    description: "Create your account in under a minute. No credit card to start your trial.",
+    title: "Create your studio",
+    description: "Register as a studio owner and add your address, category and contact details.",
   },
   {
     number: "2",
-    title: "Customize",
-    description: "Add your services, prices, staff and working hours. Drop in your logo and colors.",
+    title: "Add services, staff and hours",
+    description: "Set prices and durations, invite your team, and define when you're open and how many clients you can take at once.",
   },
   {
     number: "3",
-    title: "Go live",
-    description: "Share your link. Clients start booking instantly — you manage it all from the dashboard.",
+    title: "Take bookings",
+    description: "Clients find you on the explore page and book a free slot in a few clicks. You manage everything from the dashboard.",
   },
 ];
 
 export const pricingPlans = [
   {
-    name: "Free",
+    name: "Starter",
     price: "€0",
-    description: "For trying things out.",
-    features: ["1 staff member", "Up to 30 bookings / mo", "Branded booking page", "Email confirmations"],
+    description: "For a solo studio.",
+    features: ["1 staff member", "Online booking page", "Email confirmations", "Weekly calendar"],
     highlighted: false,
   },
   {
-    name: "Pro",
+    name: "Studio",
     price: "€29",
-    description: "For a growing studio.",
-    features: ["Up to 5 staff members", "Unlimited bookings", "SMS reminders", "Revenue analytics", "Client history & notes"],
+    description: "For a growing team.",
+    features: ["Up to 5 staff members", "Unlimited bookings", "Revenue dashboard", "Staff assignment", "Internal booking notes"],
     highlighted: true,
   },
   {
-    name: "Business",
+    name: "Salon",
     price: "€59",
-    description: "For multi-room salons.",
-    features: ["Unlimited staff", "Everything in Pro", "Multi-location", "Priority support", "Custom domain"],
+    description: "For larger salons.",
+    features: ["Unlimited staff", "Everything in Studio", "Higher booking capacity", "Priority email support"],
     highlighted: false,
-  },
-];
-
-export const testimonials = [
-  {
-    quote:
-      "My no-shows dropped by half in the first month. The booking page looks like it cost me a fortune — it didn't.",
-    name: "Lena Bergström",
-    role: "Owner, Nordic Nails · Stockholm",
-  },
-  {
-    quote:
-      "I run the whole salon from my phone now. My clients always say how easy it is to book. Worth every cent.",
-    name: "Mara Klein",
-    role: "Owner, Atelier 9 · Berlin",
   },
 ];
